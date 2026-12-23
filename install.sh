@@ -15,7 +15,7 @@
 set -euo pipefail
 
 DRY_RUN=0
-MODE=link
+MODE="link"
 REPO=""
 LINKED=0
 COPIED=0
@@ -55,7 +55,7 @@ parse_args() {
     while [ "$#" -gt 0 ]; do
         case "$1" in
             --dry-run) DRY_RUN=1 ;;
-            --copy) MODE=copy ;;
+            --copy) MODE="copy" ;;
             -h | --help)
                 usage
                 exit 0
