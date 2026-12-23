@@ -1,0 +1,27 @@
+name: Check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  # Checks the skill files and the shell scripts.
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Check the skills
+        run: scripts/check-skills.sh
+      - name: Check the shell scripts
+        run: shellcheck install.sh scripts/check-skills.sh
+      - name: Run the installer in a dry run
+        run: |
+          mkdir -p "$RUNNER_TEMP/.claude"
+          HOME="$RUNNER_TEMP" ./install.sh --dry-run
